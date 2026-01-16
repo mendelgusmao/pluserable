@@ -12,6 +12,7 @@ class TestRepository(IntegrationTestBase):
         user = self.create_users(count=1)
         group = Group(name="admin", description="group for admins")
         group.users.append(user)
+        self.sas.add(group)
         self.sas.flush()
 
         groups = list(self.repo.q_groups())
